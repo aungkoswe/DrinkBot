@@ -1,0 +1,8 @@
+# v17 operator recovery for E_BAY_BLOCKED: after physically removing a
+# leftover cup from the dispensing bay (Gazebo GUI: right-click the cup ->
+# Delete, or a full simulation restart), call this service so the arm
+# system clears its bay-occupied flag and drops the leftover planning-scene
+# collision object. Returns ok=false while an order is running.
+---
+bool ok
+string message

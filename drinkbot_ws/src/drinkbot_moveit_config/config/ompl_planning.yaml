@@ -1,0 +1,26 @@
+planning_plugin: ompl_interface/OMPLPlanner
+# Adapter names valid in ROS 2 Humble. On Humble these plugins exist under
+# the Fix*/Resolve* names; ValidateWorkspaceBounds / CheckStartStateBounds /
+# CheckStartStateCollision are Iron/Jazzy names and fail to load on Humble.
+request_adapters: >-
+    default_planner_request_adapters/AddTimeOptimalParameterization
+    default_planner_request_adapters/ResolveConstraintFrames
+    default_planner_request_adapters/FixWorkspaceBounds
+    default_planner_request_adapters/FixStartStateBounds
+    default_planner_request_adapters/FixStartStateCollision
+start_state_max_bounds_error: 0.1
+
+planner_configs:
+  RRTConnectkConfigDefault:
+    type: geometric::RRTConnect
+    range: 0.0
+
+arm:
+  planner_configs:
+    - RRTConnectkConfigDefault
+  projection_evaluator: joints(shoulder_pan_joint,shoulder_pitch_joint)
+  longest_valid_segment_factor: 0.05
+
+gripper:
+  planner_configs:
+    - RRTConnectkConfigDefault

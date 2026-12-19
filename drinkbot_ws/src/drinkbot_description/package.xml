@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>drinkbot_description</name>
+  <version>0.1.0</version>
+  <description>
+    URDF/xacro description of the DrinkBot six-axis arm and parallel
+    gripper (primitive geometry, self-contained, simulation-ready).
+  </description>
+  <maintainer email="dev@drinkbot.local">DrinkBot Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>urdf</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

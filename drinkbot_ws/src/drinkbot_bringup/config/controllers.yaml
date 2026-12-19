@@ -1,0 +1,65 @@
+# ros2_control controllers created inside Gazebo by gazebo_ros2_control.
+# Controller names must match drinkbot_moveit_config/config/moveit_controllers.yaml.
+#
+# IMPORTANT: this file is parsed by rcl as a ROS 2 parameter file, so EVERY
+# node key must contain a ros__parameters: level. A file without it makes
+# rcl throw "Couldn't parse parameters file" inside gzserver and
+# gazebo_ros2_control dies with a segfault.
+#
+# STRUCTURE (easy to get wrong -- check_workspace.py enforces it):
+#   * controller_manager reads '<name>.type' from ITS OWN parameters block,
+#     so every controller that a spawner loads needs a '<name>: type: ...'
+#     entry under controller_manager.ros__parameters. A 'type' line placed
+#     under the controller's own node key is NOT visible to the
+#     controller_manager and spawners fail with
+#     "The 'type' param was not defined for '<name>'".
+#   * The controller's runtime parameters (joints, interfaces, ...) go under
+#     the controller's own node key; they are handed to the controller node
+#     when it is loaded.
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - shoulder_pan_joint
+      - shoulder_pitch_joint
+      - elbow_pitch_joint
+      - forearm_roll_joint
+      - wrist_pitch_joint
+      - wrist_roll_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    constraints:
+      stopped_velocity_tolerance: 0.02
+      goal_time: 0.0
+    allow_partial_joints_goal: false
+
+gripper_controller:
+  ros__parameters:
+    joints:
+      - left_finger_joint
+      - right_finger_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    constraints:
+      stopped_velocity_tolerance: 0.005
+      goal_time: 0.0
+    allow_partial_joints_goal: false

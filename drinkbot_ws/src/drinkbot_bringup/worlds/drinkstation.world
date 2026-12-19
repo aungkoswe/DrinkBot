@@ -1,0 +1,228 @@
+<?xml version="1.0"?>
+<!--
+  DrinkBot drink station (Gazebo Classic 11).
+
+  Mirrors drinkbot_bringup/config/station.yaml exactly:
+    * counter top at z = 0.72 (robot base_link mount height)
+    * 6 DS ingredient jars at x = 0.48 (back of the counter)
+    * cup dispenser (overhead tube) at (-0.42, 0.42), cup slot at (-0.42, 0.18)
+    * DS dispensing bay + gantry manifold at (0.30, -0.30)
+    * serving tray at (0.10, 0.42)
+  The arm is spawned by drinkbot_bringup/launch/sim.launch.py via
+  spawn_entity; the "world" root link of its URDF is anchored here.
+-->
+<sdf version="1.6">
+  <world name="drinkstation">
+
+    <physics name="default" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <!-- ============ physics grasp manager (v12) ============
+         Creates/removes the fixed joint gripper_base_link <-> cup when
+         arm_system calls /grasp/attach and /grasp/detach, so the cup
+         physically follows the arm between PICK_* and PLACE_*. The
+         library lives in drinkbot_gazebo_grasp; sim.launch.py points
+         GAZEBO_PLUGIN_PATH at its install/lib directory. -->
+    <plugin name="drinkbot_grasp_manager" filename="libgrasp_manager.so">
+      <ros>
+        <namespace>/</namespace>
+        <name>gazebo_grasp_manager</name>
+      </ros>
+    </plugin>
+
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.65 0.72 0.82 1</background>
+    </scene>
+
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- ===================== floor ===================== -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ===================== counter + splashback ===================== -->
+    <model name="counter">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="counter_top">
+          <pose>0 0 0.36 0 0 0</pose>
+          <geometry><box><size>1.30 1.00 0.72</size></box></geometry>
+        </collision>
+        <visual name="counter_top">
+          <pose>0 0 0.36 0 0 0</pose>
+          <geometry><box><size>1.30 1.00 0.72</size></box></geometry>
+          <material><ambient>0.55 0.38 0.24 1</ambient><diffuse>0.55 0.38 0.24 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="splashback">
+      <static>true</static>
+      <pose>0 0.53 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 1.12 0 0 0</pose>
+          <geometry><box><size>1.30 0.04 0.80</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 1.12 0 0 0</pose>
+          <geometry><box><size>1.30 0.04 0.80</size></box></geometry>
+          <material><ambient>0.75 0.76 0.78 1</ambient><diffuse>0.75 0.76 0.78 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ===================== DS jar rack (6 jars) ===================== -->
+    <model name="jar_rack_rail">
+      <static>true</static>
+      <pose>0.53 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <pose>0 0 0.82 0 0 0</pose>
+          <geometry><box><size>0.06 0.72 0.20</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <pose>0 0 0.82 0 0 0</pose>
+          <geometry><box><size>0.06 0.72 0.20</size></box></geometry>
+          <material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.25 0.26 0.28 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- jar colours: water / milk / tea_base / fruit_mix / syrup / topping -->
+    <model name="jar_water">
+      <static>true</static>
+      <pose>0.48 -0.30 0 0 0 0</pose>
+      <link name="link">
+        <collision name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry></collision>
+        <visual name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry><material><ambient>0.10 0.30 0.90 1</ambient><diffuse>0.10 0.30 0.90 1</diffuse></material></visual>
+        <visual name="lid"><pose>0 0 0.89 0 0 0</pose><geometry><cylinder><radius>0.048</radius><length>0.02</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="jar_milk">
+      <static>true</static>
+      <pose>0.48 -0.18 0 0 0 0</pose>
+      <link name="link">
+        <collision name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry></collision>
+        <visual name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="lid"><pose>0 0 0.89 0 0 0</pose><geometry><cylinder><radius>0.048</radius><length>0.02</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="jar_tea_base">
+      <static>true</static>
+      <pose>0.48 -0.06 0 0 0 0</pose>
+      <link name="link">
+        <collision name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry></collision>
+        <visual name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry><material><ambient>0.85 0.55 0.15 1</ambient><diffuse>0.85 0.55 0.15 1</diffuse></material></visual>
+        <visual name="lid"><pose>0 0 0.89 0 0 0</pose><geometry><cylinder><radius>0.048</radius><length>0.02</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="jar_fruit_mix">
+      <static>true</static>
+      <pose>0.48 0.06 0 0 0 0</pose>
+      <link name="link">
+        <collision name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry></collision>
+        <visual name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry><material><ambient>0.80 0.15 0.35 1</ambient><diffuse>0.80 0.15 0.35 1</diffuse></material></visual>
+        <visual name="lid"><pose>0 0 0.89 0 0 0</pose><geometry><cylinder><radius>0.048</radius><length>0.02</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="jar_syrup">
+      <static>true</static>
+      <pose>0.48 0.18 0 0 0 0</pose>
+      <link name="link">
+        <collision name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry></collision>
+        <visual name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry><material><ambient>0.45 0.25 0.10 1</ambient><diffuse>0.45 0.25 0.10 1</diffuse></material></visual>
+        <visual name="lid"><pose>0 0 0.89 0 0 0</pose><geometry><cylinder><radius>0.048</radius><length>0.02</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="jar_topping">
+      <static>true</static>
+      <pose>0.48 0.30 0 0 0 0</pose>
+      <link name="link">
+        <collision name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry></collision>
+        <visual name="body"><pose>0 0 0.80 0 0 0</pose><geometry><cylinder><radius>0.045</radius><length>0.16</length></cylinder></geometry><material><ambient>0.15 0.60 0.20 1</ambient><diffuse>0.15 0.60 0.20 1</diffuse></material></visual>
+        <visual name="lid"><pose>0 0 0.89 0 0 0</pose><geometry><cylinder><radius>0.048</radius><length>0.02</length></cylinder></geometry><material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- ============ cup dispenser (overhead tube + legs) ============ -->
+    <model name="cup_dispenser">
+      <static>true</static>
+      <pose>-0.42 0.42 0 0 0 0</pose>
+      <link name="link">
+        <collision name="tube"><pose>0 0 1.30 0 0 0</pose><geometry><cylinder><radius>0.048</radius><length>0.30</length></cylinder></geometry></collision>
+        <visual name="tube"><pose>0 0 1.30 0 0 0</pose><geometry><cylinder><radius>0.048</radius><length>0.30</length></cylinder></geometry><material><ambient>0.90 0.90 0.95 1</ambient><diffuse>0.90 0.90 0.95 1</diffuse></material></visual>
+        <collision name="leg1"><pose>0.038 0 0.935 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.43</length></cylinder></geometry></collision>
+        <visual name="leg1"><pose>0.038 0 0.935 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.43</length></cylinder></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+        <collision name="leg2"><pose>-0.019 0.0329 0.935 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.43</length></cylinder></geometry></collision>
+        <visual name="leg2"><pose>-0.019 0.0329 0.935 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.43</length></cylinder></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+        <collision name="leg3"><pose>-0.019 -0.0329 0.935 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.43</length></cylinder></geometry></collision>
+        <visual name="leg3"><pose>-0.019 -0.0329 0.935 0 0 0</pose><geometry><cylinder><radius>0.008</radius><length>0.43</length></cylinder></geometry><material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- ============ DS dispensing bay + gantry manifold ============ -->
+    <model name="dispensing_bay">
+      <static>true</static>
+      <pose>0.30 -0.30 0 0 0 0</pose>
+      <link name="link">
+        <collision name="platform"><pose>0 0 0.735 0 0 0</pose><geometry><cylinder><radius>0.075</radius><length>0.03</length></cylinder></geometry></collision>
+        <visual name="platform"><pose>0 0 0.735 0 0 0</pose><geometry><cylinder><radius>0.075</radius><length>0.03</length></cylinder></geometry><material><ambient>0.15 0.15 0.17 1</ambient><diffuse>0.15 0.15 0.17 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="ds_gantry">
+      <static>true</static>
+      <pose>0.30 -0.30 0 0 0 0</pose>
+      <link name="link">
+        <collision name="column"><pose>0 -0.16 1.02 0 0 0</pose><geometry><cylinder><radius>0.03</radius><length>0.60</length></cylinder></geometry></collision>
+        <visual name="column"><pose>0 -0.16 1.02 0 0 0</pose><geometry><cylinder><radius>0.03</radius><length>0.60</length></cylinder></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.25 0.26 0.28 1</diffuse></material></visual>
+        <collision name="arm"><pose>0 -0.08 1.34 0 0 0</pose><geometry><box><size>0.05 0.16 0.04</size></box></geometry></collision>
+        <visual name="arm"><pose>0 -0.08 1.34 0 0 0</pose><geometry><box><size>0.05 0.16 0.04</size></box></geometry><material><ambient>0.25 0.26 0.28 1</ambient><diffuse>0.25 0.26 0.28 1</diffuse></material></visual>
+        <collision name="hub"><pose>0 0 1.35 0 0 0</pose><geometry><box><size>0.20 0.20 0.06</size></box></geometry></collision>
+        <visual name="hub"><pose>0 0 1.35 0 0 0</pose><geometry><box><size>0.20 0.20 0.06</size></box></geometry><material><ambient>0.30 0.31 0.33 1</ambient><diffuse>0.30 0.31 0.33 1</diffuse></material></visual>
+        <!-- six ingredient nozzles on a r=0.07 ring, colours match the jars.
+             The head sits high (nozzles 1.24-1.32, hub 1.32-1.38) so the
+             elbow-up forearm has a clear corridor to the bay below it. -->
+        <visual name="nozzle_1"><pose>0.07 0 1.28 0 0 0</pose><geometry><cylinder><radius>0.012</radius><length>0.08</length></cylinder></geometry><material><ambient>0.10 0.30 0.90 1</ambient><diffuse>0.10 0.30 0.90 1</diffuse></material></visual>
+        <visual name="nozzle_2"><pose>0.035 0.0606 1.28 0 0 0</pose><geometry><cylinder><radius>0.012</radius><length>0.08</length></cylinder></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+        <visual name="nozzle_3"><pose>-0.035 0.0606 1.28 0 0 0</pose><geometry><cylinder><radius>0.012</radius><length>0.08</length></cylinder></geometry><material><ambient>0.85 0.55 0.15 1</ambient><diffuse>0.85 0.55 0.15 1</diffuse></material></visual>
+        <visual name="nozzle_4"><pose>-0.07 0 1.28 0 0 0</pose><geometry><cylinder><radius>0.012</radius><length>0.08</length></cylinder></geometry><material><ambient>0.80 0.15 0.35 1</ambient><diffuse>0.80 0.15 0.35 1</diffuse></material></visual>
+        <visual name="nozzle_5"><pose>-0.035 -0.0606 1.28 0 0 0</pose><geometry><cylinder><radius>0.012</radius><length>0.08</length></cylinder></geometry><material><ambient>0.45 0.25 0.10 1</ambient><diffuse>0.45 0.25 0.10 1</diffuse></material></visual>
+        <visual name="nozzle_6"><pose>0.035 -0.0606 1.28 0 0 0</pose><geometry><cylinder><radius>0.012</radius><length>0.08</length></cylinder></geometry><material><ambient>0.15 0.60 0.20 1</ambient><diffuse>0.15 0.60 0.20 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- ===================== serving tray ===================== -->
+    <model name="serving_tray">
+      <static>true</static>
+      <pose>0.10 0.42 0 0 0 0</pose>
+      <link name="link">
+        <collision name="tray"><pose>0 0 0.73 0 0 0</pose><geometry><box><size>0.22 0.18 0.02</size></box></geometry></collision>
+        <visual name="tray"><pose>0 0 0.73 0 0 0</pose><geometry><box><size>0.22 0.18 0.02</size></box></geometry><material><ambient>0.70 0.70 0.72 1</ambient><diffuse>0.70 0.70 0.72 1</diffuse></material></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
