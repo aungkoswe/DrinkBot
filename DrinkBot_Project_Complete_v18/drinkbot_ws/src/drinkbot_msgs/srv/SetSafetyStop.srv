@@ -1,7 +1,0 @@
-# Equipment safety stop. Engaging it cancels arm motion and forces the DS
-# to abort any active dispensing (pumps/valves off).
-bool active               # true = engage stop, false = release (arm returns to home first)
-string reason             # free text, logged and reported in status
----
-bool ok
-string message

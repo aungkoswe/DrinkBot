@@ -1,6 +1,0 @@
-# Operator fault reset: clears latched DS faults so new authorizations are
-# accepted again. Auto-clearable faults (pump timeout / no scale progress)
-# do not require this call.
----
-bool ok
-string message

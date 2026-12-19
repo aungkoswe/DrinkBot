@@ -1,6 +1,0 @@
-<?xml version="1.0"?>
-<!-- Thin wrapper so MoveIt's MoveItConfigsBuilder can load the robot model
-     straight from drinkbot_description. -->
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="drinkbot">
-  <xacro:include filename="$(find drinkbot_description)/urdf/drinkbot.urdf.xacro"/>
-</robot>
