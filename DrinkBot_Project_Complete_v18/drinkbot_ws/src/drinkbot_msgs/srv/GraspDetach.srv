@@ -1,0 +1,6 @@
+# Physics-side release (v12): remove the fixed joint that /grasp/attach
+# created between the gripper and the object model.
+string object_name     # gazebo model that was attached
+---
+bool ok
+string message

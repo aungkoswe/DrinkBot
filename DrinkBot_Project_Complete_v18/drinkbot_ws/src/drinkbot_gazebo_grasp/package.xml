@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>drinkbot_gazebo_grasp</name>
+  <version>16.0.0</version>
+  <description>Gazebo Classic 11 world plugin that creates/removes a fixed
+  joint between the DrinkBot gripper and a spawned cup on demand
+  (services /grasp/attach and /grasp/detach), so the cup physically
+  follows the arm during PICK_CUP / PICK_FROM_BAY.</description>
+  <maintainer email="dev@drinkbot.local">DrinkBot</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- v13: no gazebo_ros build dependency. The plugin runs a plain
+       rclcpp node because gazebo_ros on Humble has no gazebo_ros
+       CMake target and linking it aborted the whole colcon build. -->
+  <depend>drinkbot_msgs</depend>
+  <depend>gazebo_dev</depend>
+  <depend>rclcpp</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

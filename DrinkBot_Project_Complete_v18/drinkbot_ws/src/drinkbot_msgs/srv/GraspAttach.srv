@@ -1,0 +1,10 @@
+# Physics-side grasp (v12): ask the drinkbot_gazebo_grasp Gazebo Classic
+# world plugin to create a fixed joint between a robot link and an object
+# model, so the object physically follows the gripper in the simulation.
+string model_name      # robot gazebo model, e.g. drinkbot
+string link_name       # robot link that carries the object, e.g. gripper_base_link
+string object_name     # gazebo model to carry, e.g. cup_ORD_000001
+string object_link     # link of the object (empty -> first link)
+---
+bool ok
+string message

@@ -1,0 +1,9 @@
+# Cartesian limits for the pilz_industrial_motion_planner pipeline.
+# OMPL is the default pipeline for DrinkBot; this file exists so that any
+# MoveItConfigsBuilder call with load_all=True finds what it needs instead
+# of raising "File pilz_cartesian_limits.yaml doesn't exist".
+cartesian_limits:
+  max_trans_vel: 1.0
+  max_trans_acc: 2.25
+  max_trans_dec: -5.0
+  max_rot_vel: 1.57

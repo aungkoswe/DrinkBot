@@ -1,0 +1,21 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+    # Recipe database. Steps are "ingredient_id:grams" lines; the ingredient
+    # ids MUST match the DS jars in ds_params.yaml.
+    # size_scale multiplies every quantity (0.5 small, 1.0 regular, 1.5 large).
+    recipes:
+      classic_milk_tea:
+        display_name: "Classic Milk Tea"
+        steps: ["tea_base:120.0", "milk:60.0", "syrup:20.0"]
+      berry_smoothie:
+        display_name: "Berry Smoothie"
+        steps: ["fruit_mix:80.0", "milk:100.0", "syrup:15.0", "water:40.0"]
+      citrus_cooler:
+        display_name: "Citrus Cooler"
+        steps: ["water:150.0", "syrup:25.0", "topping:10.0"]
+
+    size_scale_min: 0.5
+    size_scale_max: 2.0
+    goal_timeout_s: 900.0

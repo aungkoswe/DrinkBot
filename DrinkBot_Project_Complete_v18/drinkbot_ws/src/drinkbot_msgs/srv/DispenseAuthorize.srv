@@ -1,0 +1,12 @@
+# One-time dispensing authorization bound to (order_id, step_seq).
+# The arm system MUST call this before submitting a DispenseIngredient goal;
+# the returned token is single-use and expires (DS parameter auth_ttl_s).
+string order_id
+uint32 step_seq
+string ingredient_id
+float64 quantity_g
+---
+bool ok
+string token              # opaque single-use token, "" when refused
+string fault_code         # "" when ok, else E_* code explaining the refusal
+string message

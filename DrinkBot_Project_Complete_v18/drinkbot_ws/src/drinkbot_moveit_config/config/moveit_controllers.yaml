@@ -1,0 +1,37 @@
+# Trajectory execution: controllers exposed by gazebo_ros2_control
+# (see drinkbot_bringup/config/controllers.yaml -- names must match).
+trajectory_execution:
+  allowed_execution_duration_scaling: 1.5
+  allowed_goal_duration_margin: 0.5
+  # v17: raised 0.01 -> 0.03 rad. move_group validates each trajectory
+  # against the live joint state; right after a transit the arm can still
+  # be micro-settling and 0.01 rejected valid trajectories ("Invalid
+  # Trajectory: start point deviates ... elbow_pitch_joint", error_code=-4,
+  # seen at PLACE_SERVE). arm_system additionally waits for joint rest
+  # before every motion and retries once on -4, so 0.03 is a third net,
+  # not the primary fix. Zero would skip validation entirely -- keep > 0.
+  allowed_start_tolerance: 0.03
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+moveit_simple_controller_manager:
+  controller_names:
+    - arm_controller
+    - gripper_controller
+  arm_controller:
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: true
+    joints:
+      - shoulder_pan_joint
+      - shoulder_pitch_joint
+      - elbow_pitch_joint
+      - forearm_roll_joint
+      - wrist_pitch_joint
+      - wrist_roll_joint
+  gripper_controller:
+    action_ns: follow_joint_trajectory
+    type: FollowJointTrajectory
+    default: true
+    joints:
+      - left_finger_joint
+      - right_finger_joint
