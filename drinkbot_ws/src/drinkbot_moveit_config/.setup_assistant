@@ -1,0 +1,8 @@
+# This file lets MoveItConfigsBuilder infer the SRDF (and URDF) locations
+# without printing "Cannot infer SRDF" warnings at launch time.
+moveit_setup_assistant_config:
+  urdf:
+    package: drinkbot_description
+    relative_path: urdf/drinkbot.urdf.xacro
+  srdf:
+    relative_path: config/drinkbot.srdf
