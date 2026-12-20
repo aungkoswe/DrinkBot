@@ -15,14 +15,16 @@ free robot simulator on your own PC.
 [![Gazebo Classic 11](https://img.shields.io/badge/Simulator-Gazebo%20Classic%2011-f58220)](https://gazebosim.org/)
 [![Ubuntu 22.04](https://img.shields.io/badge/Ubuntu-22.04%20LTS-E95420?logo=ubuntu&logoColor=white)](https://releases.ubuntu.com/22.04/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Beginner friendly](https://img.shields.io/badge/Difficulty-beginner%20friendly-brightgreen)](#step-1-install-ubuntu-2204)
+[![Beginner friendly](https://img.shields.io/badge/Difficulty-beginner%20friendly-brightgreen)](#step-1--install-ubuntu-2204)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-ff69b4)](CONTRIBUTING.md)
 
 **Watch it work — the full demo video (~1.5 min):**
 
-![DrinkBot demo video](docs/drinkbot_demo.webm)
+[Play the demo video](docs/drinkbot_demo.webm) — GitHub does not play
+repo-hosted `.webm` clips inline on repository pages, so this link opens the
+video in your browser or downloads it instead.
 
-*The video above shows a complete order: the arm grabs a cup, the dispenser
+*The video shows a complete order: the arm grabs a cup, the dispenser
 fills it, and the finished drink lands on the serving tray.*
 
 </div>
@@ -75,13 +77,13 @@ DrinkBot.
 ## Table of contents
 
 1. [What you need before starting](#what-you-need-before-starting)
-2. [Step 1 — Install Ubuntu 22.04](#step-1-install-ubuntu-2204)
-3. [Step 2 — Install ROS 2 and the robot tools](#step-2-install-ros-2-and-the-robot-tools)
-4. [Step 3 — Download DrinkBot](#step-3-download-drinkbot)
-5. [Step 4 — Build the project](#step-4-build-the-project)
-6. [Step 5 — Start the simulation](#step-5-start-the-simulation)
-7. [Step 6 — Order your first drink](#step-6-order-your-first-drink)
-8. [Step 7 — Explore everything else](#step-7-explore-everything-else)
+2. [Step 1 — Install Ubuntu 22.04](#step-1--install-ubuntu-2204)
+3. [Step 2 — Install ROS 2 and the robot tools](#step-2--install-ros-2-and-the-robot-tools)
+4. [Step 3 — Download DrinkBot](#step-3--download-drinkbot)
+5. [Step 4 — Build the project](#step-4--build-the-project)
+6. [Step 5 — Start the simulation](#step-5--start-the-simulation)
+7. [Step 6 — Order your first drink](#step-6--order-your-first-drink)
+8. [Step 7 — Explore everything else](#step-7--explore-everything-else)
 9. [Shutting down and restarting](#shutting-down-and-restarting)
 10. [Troubleshooting — every error explained](#troubleshooting--every-error-explained)
 11. [How DrinkBot works under the hood](#how-drinkbot-works-under-the-hood)
@@ -132,7 +134,7 @@ built for exactly this version, so use this version — not 20.04, not 24.04.
 
 Pick the situation that matches you:
 
-### A. "I already have Ubuntu 22.04" — skip to [Step 2](#step-2-install-ros-2-and-the-robot-tools)
+### A. "I already have Ubuntu 22.04" — skip to [Step 2](#step-2--install-ros-2-and-the-robot-tools)
 
 Check your version: open a terminal and type `lsb_release -a`. You want
 `Ubuntu 22.04.x LTS (Jammy)`.
